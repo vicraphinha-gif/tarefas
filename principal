@@ -1,0 +1,109 @@
+using System;
+using System.Collections.Generic;
+
+class Program
+{
+    static void Main()
+    {
+        List<TarefaPessoal> pessoais = new List<TarefaPessoal>();
+        List<TarefaProfissional> profissionais = new List<TarefaProfissional>();
+
+        int opcao;
+
+        do
+        {
+            Console.WriteLine("\n--- MENU ---");
+            Console.WriteLine("1 - Adicionar tarefa pessoal");
+            Console.WriteLine("2 - Adicionar tarefa profissional");
+            Console.WriteLine("3 - Listar pessoais");
+            Console.WriteLine("4 - Listar profissionais");
+            Console.WriteLine("5 - Concluir tarefa pessoal");
+            Console.WriteLine("6 - Concluir tarefa profissional");
+            Console.WriteLine("0 - Sair");
+            Console.Write("Escolha: ");
+
+            opcao = int.Parse(Console.ReadLine() ?? "0");
+
+            switch (opcao)
+            {
+                case 1:
+                    TarefaPessoal tp = new TarefaPessoal();
+
+                    Console.Write("Nome: ");
+                    tp.Nome = Console.ReadLine() ?? "";
+
+                    Console.Write("Descrição: ");
+                    tp.Descricao = Console.ReadLine() ?? "";
+
+                    tp.Pronto = false;
+                    pessoais.Add(tp);
+                    break;
+
+                case 2:
+                    TarefaProfissional tf = new TarefaProfissional();
+
+                    Console.Write("Nome: ");
+                    tf.Nome = Console.ReadLine() ?? "";
+
+                    Console.Write("Descrição: ");
+                    tf.Descricao = Console.ReadLine() ?? "";
+
+                    tf.Pronto = false;
+                    profissionais.Add(tf);
+                    break;
+
+                case 3:
+                    Console.WriteLine("\n--- PESSOAIS ---");
+                    for (int i = 0; i < pessoais.Count; i++)
+                    {
+                        var t = pessoais[i];
+                        Console.WriteLine($"[{i}] {t.Nome} - {t.Descricao} - {(t.Pronto ? "Concluído" : "Pendente")}");
+                    }
+                    break;
+
+                case 4:
+                    Console.WriteLine("\n--- PROFISSIONAIS ---");
+                    for (int i = 0; i < profissionais.Count; i++)
+                    {
+                        var t = profissionais[i];
+                        Console.WriteLine($"[{i}] {t.Nome} - {t.Descricao} - {(t.Pronto ? "Concluído" : "Pendente")}");
+                    }
+                    break;
+
+                case 5:
+                    Console.WriteLine("\n--- PESSOAIS ---");
+                    for (int i = 0; i < pessoais.Count; i++)
+                    {
+                        Console.WriteLine($"[{i}] {pessoais[i].Nome}");
+                    }
+
+                    Console.Write("Digite o número: ");
+                    int iP = int.Parse(Console.ReadLine() ?? "0");
+
+                    if (iP >= 0 && iP < pessoais.Count)
+                    {
+                        pessoais[iP].Pronto = true;
+                        Console.WriteLine("Concluída!");
+                    }
+                    break;
+
+                case 6:
+                    Console.WriteLine("\n--- PROFISSIONAIS ---");
+                    for (int i = 0; i < profissionais.Count; i++)
+                    {
+                        Console.WriteLine($"[{i}] {profissionais[i].Nome}");
+                    }
+
+                    Console.Write("Digite o número: ");
+                    int iF = int.Parse(Console.ReadLine() ?? "0");
+
+                    if (iF >= 0 && iF < profissionais.Count)
+                    {
+                        profissionais[iF].Pronto = true;
+                        Console.WriteLine("Concluída!");
+                    }
+                    break;
+            }
+
+        } while (opcao != 0);
+    }
